@@ -1,5 +1,6 @@
-import { faceitApiClient } from './faceit_util';
+import { faceitApiClient } from './axios';
 import { PlayersResponse } from '../server';
+import { fetchPuppeteer } from '../browser';
 
 interface ListResponse<T> {
   items: T;
@@ -125,6 +126,16 @@ export interface Matchv2Team {
   }[];
 }
 
+/** Informacje o meczu zwracane przez API v1 */
+export interface Matchv1 {
+  matchId: string;
+  teamId: string;
+  i2: string;
+  elo_delta: string;
+  competitionId: string;
+  created_at: number;
+}
+
 /**
  * Funkcja wyszukująca gracza po nazwie użytkownika.
  * @param username Nazwa użytkownika szukanego gracza.
@@ -183,6 +194,25 @@ export function getPlayerMatchHistory(id: string, size: number = 20) {
       .catch((err) => {
         reject(err);
       });
+  });
+}
+
+/**
+ * Funkcja pobierająca informacje (poprzez API v1) o meczach z historii meczów wybranego gracza.
+ * @param id ID gracza od którego mają zostać pobrane statystyki
+ * @param size Ilość meczów z których mają zostać pobrane statystyki
+ */
+export function getPlayerMatchHistoryV1(id: string, size: number = 20) {
+  return new Promise<Matchv1[]>((resolve, reject) => {
+    fetchPuppeteer(`https://www.faceit.com/api/stats/v1/stats/time/users/${id}/games/cs2?page=0&size=${size}`)
+      .then(async (response) => {
+        if (response && response.ok) {
+          let matches = response.json as Matchv1[];
+          resolve(matches);
+        } else {
+          reject(response?.text || 'Unknown error');
+        }
+      })
   });
 }
 

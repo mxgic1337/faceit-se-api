@@ -1,5 +1,5 @@
 import express from 'express';
-import { findUserProfile, getPlayerMatchStatsBulk } from '../util/user_util';
+import { findUserProfile, getPlayerMatchStatsBulk } from '../util/faceit';
 import { handleError } from '../server';
 
 export const avgRoute = express.Router();

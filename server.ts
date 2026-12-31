@@ -30,7 +30,7 @@ app.use('/last', lastRoute);
 app.use('/live', liveRoute);
 app.use('/avg', avgRoute);
 
-export function handleError(err: Error, res: express.Response) {
+export function handleError(err: unknown, res: express.Response) {
   res.send(`Wystąpił błąd. Spróbuj ponownie później.`);
   console.error(err);
 }

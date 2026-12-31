@@ -4,7 +4,7 @@ import {
   getMatchStatsV4,
   getPlayerMatchHistory,
   MatchStatsTeam,
-} from '../util/user_util';
+} from '../util/faceit';
 import { handleError } from '../server';
 import { COMPETITION_ID } from './avg';
 
