@@ -91,7 +91,8 @@ function calculateMatchStatsV1(id: string, size: number, startDate: Date) {
 
             console.log(match)
 
-            diff += Number(match.elo_delta);
+            const diffNum = Number(match.elo_delta);
+            if (!isNaN(diffNum)) diff += diffNum;
           }
         }
 
